@@ -140,13 +140,13 @@ with tab1:
     df3 = pd.read_csv('static/out_v3.csv')
     df4 = pd.read_csv('static/out_v4.csv')
 
-    df3["cent"][df3["cent"].str.contains('0_20')] = centrality_options[0]
-    df3["cent"][df3["cent"].str.contains('20_40')] = centrality_options[1]
-    df3["cent"][df3["cent"].str.contains('40_60')] = centrality_options[2]
+    df3.loc[df3["cent"].str.contains('0_20'), "cent"] = centrality_options[0]
+    df3.loc[df3["cent"].str.contains('20_40'), "cent"] = centrality_options[1]
+    df3.loc[df3["cent"].str.contains('40_60'), "cent"] = centrality_options[2]
 
-    df4["cent"][df4["cent"].str.contains('0_20')] = centrality_options[0]
-    df4["cent"][df4["cent"].str.contains('20_40')] = centrality_options[1]
-    df4["cent"][df4["cent"].str.contains('40_60')] = centrality_options[2]
+    df4.loc[df4["cent"].str.contains('0_20'), "cent"] = centrality_options[0]
+    df4.loc[df4["cent"].str.contains('20_40'), "cent"] = centrality_options[1]
+    df4.loc[df4["cent"].str.contains('40_60'), "cent"] = centrality_options[2]
 
     with st.container(border=True):
         st.caption("Select centrality")
@@ -177,7 +177,7 @@ with tab1:
                 color_discrete_map=COLOR_MAP
             )
             fig_v3.update_layout(legend_title_text="Centrality")
-            st.plotly_chart(fig_v3, use_container_width=True, theme="streamlit")
+            st.plotly_chart(fig_v3, width="stretch", theme="streamlit")
 
         with col2:
             fig_v4 = px.scatter(
@@ -192,7 +192,7 @@ with tab1:
                 
             )
             fig_v4.update_layout(legend_title_text="Centrality")
-            st.plotly_chart(fig_v4, use_container_width=True)
+            st.plotly_chart(fig_v4, width="stretch")
 
 
     st.subheader("Tech Stack")
@@ -233,12 +233,12 @@ with tab2:
     st.write("Simulation-driven data science for smart mobility")
     m = st.columns(3)
     m[0].markdown("## :primary[$15k+$ agents]\n**Multi-agent AI apporoach**")
-    m[0].markdown("## :primary[$+30\%$]\n**Average vehicle speed**")
+    m[0].markdown("## :primary[$+30\\%$]\n**Average vehicle speed**")
     m[1].markdown("## :primary[$10k+$]\n**FIPA messages per hour**") # how many messages per hour?
-    m[1].markdown("## :primary[$-43\%$]\n**Stopped vehicles**") # how many messages per hour?
+    m[1].markdown("## :primary[$-43\\%$]\n**Stopped vehicles**") # how many messages per hour?
     m[2].markdown("## :primary[$3734$]\n**Simulated traffic lights**")
-    m[2].markdown("## :primary[$-15\%$]\n**Mean absolute acceleration\***")
-    st.caption("\* Mean absolute acceleration was used as a proxy for vehicle emissions")
+    m[2].markdown("## :primary[$-15\\%$]\n**Mean absolute acceleration\\***")
+    st.caption("\\* Mean absolute acceleration was used as a proxy for vehicle emissions")
     import geopandas as gpd
 
     gdf = gpd.read_file("static/junctions_fium5.shp", encoding="utf-8")
