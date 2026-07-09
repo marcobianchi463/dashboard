@@ -84,6 +84,16 @@ theme = st_theme(adjust=True)
 
 # from streamlit_extras.metric_cards import style_metric_cards
 
+with st.expander(":primary[**My Curriculum Vitae**]", width=770):
+    with open("static/CV.pdf", 'rb') as cv:
+        st.download_button(
+            label="Download PDF",
+            data=cv.read(),
+            file_name="marco_bianchi_CV.pdf",
+            mime='application/octet-stream'
+        )
+    st.pdf("static/CV.pdf")
+
 st.header("Featured Projects")
 
 tab1, tab2 = st.tabs([
@@ -289,8 +299,6 @@ col2.link_button("LinkedIn", "https://linkedin.com/in/marco-bianchi-373327327", 
 # col2.markdown("[![Title]('https://content.linkedin.com/content/dam/me/business/en-us/amp/brand-site/v2/bg/LI-Bug.svg.original.svg')](https://linkedin.com/in/marco-bianchi-373327327)")
 col3.link_button("Email", "mailto:marco.bianchi411@gmail.com", type="primary")
 
-with st.expander(":primary[**My Curriculum Vitae**]", width=770):
-    st.pdf("static/CV.pdf")
 # with tab2:
 #     col3.pdf(
 #         # "Download CV",
