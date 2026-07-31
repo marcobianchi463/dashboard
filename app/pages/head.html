@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geomini:wght@200..800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-image: url("../static/background.png");
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: centered;
+            background-size: cover;
+            font-size: 1vw;
+            font-family: "Geomini", Verdana, Geneva, Tahoma, sans-serif;
+        }
+        h1 {
+            font-size: 5vw;
+            margin-block-end: 0;
+        }
+        #hero {
+            padding-left: 5vw;
+            color: rebeccapurple;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        #prova {
+            height: 20dvh;
+            width: 200px;
+            background-color: transparent;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.0);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            text-align: center;
+            font-size: clamp(1rem, 5vw, 2rem);
+            line-height: 1.2;
+            position: relative;
+            transition: .35s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,.18);
+        }
+
+        #about-me {
+            margin-left: 5vw;
+            margin-bottom: 5rem;
+            margin-top: 3vw;
+            height: 4rem;
+            width: 15rem;
+            padding-top: 1rem;
+            color: peru;
+            cursor: pointer;
+        }
+
+        #about-me:hover {
+            box-shadow: 0 20px 60px #cd863f79;
+        }
+    </style>
+</head>
+<body>
+    <div style="padding-left: 5vw;">
+        <h1>Marco Bianchi</h1>
+        <p><span style='color: darkgray; font-weight: bold;'>Applied Data Scientist</span><br><span style="color: chocolate;">Machine Learning ⋅ Physics ⋅ AI Engineering</span></p>
+    </div>
+    <div id="prova"></div>
+    <h1 id='hero'>From CERN to AI:<br>intelligent solutions powered by data</h1>
+    <div class="glass-card" id="about-me">View more</div>
+
+</body>
+</html>

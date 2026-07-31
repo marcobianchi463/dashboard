@@ -1,14 +1,20 @@
+[client]
+showSidebarNavigation = false
+
+[theme]
+baseFontSize = 18
+font = "Geomini:https://fonts.googleapis.com/css2?family=Geomini:wght@200..800&display=swap"
+
 [theme.light]
-primaryColor = "#950E29"
+primaryColor = "#7c3bed"
 backgroundColor = "#faf9f6"
 secondaryBackgroundColor = "#ecebe3"
-textColor = "hsl(9, 18%, 20%)"
+textColor = "hsl(10, 19%, 6%)"
 linkColor = "hsl(9, 18%, 20%)"
 borderColor = "hsl(9, 10%, 71%)"
 showWidgetBorder = true
 baseRadius = "0.75rem"
-buttonRadius = "full"
-font = "SpaceGrotesk"
+buttonRadius = "0.75rem"
 headingFontWeights = [600,500,500,500,500,500]
 headingFontSizes = ["3rem", "2rem"]
 codeFont = "SpaceMono"
@@ -17,6 +23,7 @@ codeBackgroundColor = "#ecebe4"
 showSidebarBorder = true
 chartCategoricalColors = ["#0ea5e9", "#059669", "#fbbf24"]
 chartSequentialColors = ["#0ea5e9", "#059669", "#fbbf24"]
+codeTextColor = "#ea580c"
 
 [theme.dark]
 primaryColor = "#c8352d"
@@ -28,7 +35,6 @@ borderColor = "#352d2c"
 showWidgetBorder = true
 baseRadius = "0.75rem"
 buttonRadius = "full"
-font = "SpaceGrotesk"
 headingFontWeights = [600,500,500,500,500,500]
 headingFontSizes = ["3rem", "2rem"]
 codeFont = "SpaceMono"

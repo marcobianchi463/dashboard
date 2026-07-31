@@ -65,7 +65,7 @@ import streamlit as st
 
 pages = [
     st.Page("pages/home.py", title="Home", icon=':material/home:'),
-    # st.Page('pages/flow.py', title="Anisotropic Flow", icon=':material/matter:'),
+    st.Page('pages/flow.py', title="Anisotropic Flow", icon=':material/matter:'),
     # st.Page('pages/lights.py', title="Traffic Lights", icon=':material/traffic:')
 ]
 
