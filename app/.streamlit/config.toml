@@ -2,7 +2,7 @@
 showSidebarNavigation = false
 
 [theme]
-baseFontSize = 18
+baseFontSize = 16
 font = "Geomini:https://fonts.googleapis.com/css2?family=Geomini:wght@200..800&display=swap"
 
 [theme.light]
