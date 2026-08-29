@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="font-size: 20px; color: white;">
 <head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -9,29 +9,35 @@
     <title>Document</title>
     <style>
         body {
-            background-image: url("../static/background.png");
+            background-image: url("../static/darktable_exported/mohammed-kara-tnkb5EcWN9I-unsplash.jpg");
             background-repeat: no-repeat;
             background-attachment: fixed;
-            background-position: centered;
             background-size: cover;
-            font-size: 1vw;
+            font-size: 1em;
             font-family: "Geomini", Verdana, Geneva, Tahoma, sans-serif;
+            margin-left: 4em;
+            margin-top: 3em;
         }
         h1 {
-            font-size: 5vw;
-            margin-block-end: 0;
+            font-size: 4em;
+            margin-block: 0;
+        }
+        .centered_div {
+            position: absolute;
+            top: 50dvh;
+            transform: translate(0, -50%);
         }
         #hero {
-            padding-left: 5vw;
-            color: rebeccapurple;
-            font-size: clamp(2rem, 5vw, 3rem);
+            font-size: 3em;
             font-weight: 700;
             line-height: 1.2;
+            text-shadow: 0 0.2em 2em rgba(210, 105, 30, 0.5);
+            animation: myAnim 1s ease-in;
         }
-        #prova {
-            height: 20dvh;
-            width: 200px;
-            background-color: transparent;
+
+        @keyframes myAnim {
+            from{opacity: 0; transform: translateY(0.6rem);}
+            to{opacity: 100;}
         }
         
         .glass-card {
@@ -39,13 +45,15 @@
             backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 24px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-            text-align: center;
-            font-size: clamp(1rem, 5vw, 2rem);
+            border-radius: 1.2em;
+            box-shadow: 0 0.4em 1.6em rgba(0,0,0,0.15);
+            font-size: 0.8em;
             line-height: 1.2;
             position: relative;
             transition: .35s ease;
+
+            width: fit-content;
+            padding: 1em  2em;
         }
 
         .glass-card:hover {
@@ -54,29 +62,45 @@
         }
 
         #about-me {
-            margin-left: 5vw;
             margin-bottom: 5rem;
-            margin-top: 3vw;
-            height: 4rem;
-            width: 15rem;
-            padding-top: 1rem;
-            color: peru;
+            margin-top: 2em;
+            /* font-size: 1em; */
+            text-align: center;
+            font-weight: 700;
             cursor: pointer;
+            position: absolute;
+            top: 80dvh;
         }
-
+        
         #about-me:hover {
             box-shadow: 0 20px 60px #cd863f79;
+        }
+
+        @media (orientation: portrait) {
+            body {
+                margin-left: 2em;
+                font-size: 12px;
+            }
+            #about-me {
+                font-size: 1.5em;
+            }
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
         }
     </style>
 </head>
 <body>
-    <div style="padding-left: 5vw;">
+    <div>
         <h1>Marco Bianchi</h1>
-        <p><span style='color: darkgray; font-weight: bold;'>Applied Data Scientist</span><br><span style="color: chocolate;">Machine Learning ⋅ Physics ⋅ AI Engineering</span></p>
+        <p class="glass-card"><span style='color: darkgray; font-weight: bold;'>Applied Data Scientist</span><br><span style="color: aqua;">Machine Learning ⋅ Physics ⋅ AI Engineering</span></p>
     </div>
-    <div id="prova"></div>
-    <h1 id='hero'>From CERN to AI:<br>intelligent solutions powered by data</h1>
-    <div class="glass-card" id="about-me">View more</div>
+    <div class="centered_div">
+        <h1 id='hero'>From CERN to AI:<br>intelligent solutions<br>powered by data</h1>
+    </div>
+    <a href="flow.html" class="glass-card" id="about-me">Explore</a>
 
 </body>
 </html>

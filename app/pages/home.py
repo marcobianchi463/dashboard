@@ -5,19 +5,20 @@ import pandas as pd
 # import time
 import base64
 from streamlit_theme import st_theme
+from typing import cast
 
 st.set_page_config(layout="wide")
 
-theme: dict = st_theme() or {'primaryColor': '#7c3bed'}
+theme: dict = cast(dict, st_theme())
 
-with open('static/darktable_exported/background.png', 'rb') as img_file:
+with open('static/darktable_exported/mohammed-kara-tnkb5EcWN9I-unsplash.jpg', 'rb') as img_file:
     st.html(f"""
     <style>
         .stApp {{
-            background-image: url('data:image/png; base64,{base64.b64encode(img_file.read()).decode()}');
+            background-image: url('data:image/jpeg; base64,{base64.b64encode(img_file.read()).decode()}');
             background-repeat: no-repeat;
             background-attachment: fixed;
-            background-position: centered;
+            /* background-position: center; */
             background-size: cover;
         }}
     </style>
@@ -39,186 +40,299 @@ st.html("""
     </style>
 """)
 
-st.image('static/CV.jpg', width=200)
+st.markdown("""
+    <style>
+    img {
+        image-rendering: -webkit-optimize-contrast; /* Chrome/Safari */
+        image-rendering: crisp-edges; /* Firefox */
+        max-width: 100%;
+        height: auto;
+    }
+    </style>
+""", unsafe_allow_html=True)   
 
-"# Marco Bianchi"
-st.markdown(":gray[**Applied Data Scientist**]<br>:orange[Machine Learning $\\cdot$ Physics $\\cdot$ AI Engineering]", unsafe_allow_html=True)
+# st.image('static/CV.jpg', width=200,
+#          output_format='PNG'
+#          )
 
-
-st.html(f"""
+st.html("""
 <style>
-    .centered_header {{
-        text-align: center !important;
-        color: #7c3bed;
-        font-size: clamp(2rem, 5vw, 4rem);
-        animation: myAnim;
-        animation-duration: 1s;
-        animation-timing-function: ease-in;
-    }}
-    .centered_header div {{
-        text-align: center !important;
-    }}
-
-    @keyframes myAnim{{
-    from{{opacity: 0;}}
-    to{{opacity: 100;}}
-    }}
-    
-    #hero {{
-        /*text-align: center;*/
-        color: {theme['primaryColor']};
-        font-size: clamp(2rem, 5vw, 3rem);
+    body {
+        background-image: url("../static/darktable_exported/mohammed-kara-tnkb5EcWN9I-unsplash.jpg");
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+        font-size: 1em;
+        font-family: "Geomini", Verdana, Geneva, Tahoma, sans-serif;
+        margin-left: 4em;
+        margin-top: 3em;
+    }
+    h1 {
+        font-size: 4em;
+        margin-block: 0;
+    }
+    .centered_div {
+        position: absolute;
+        top: 50dvh;
+        transform: translate(0, -50%);
+    }
+    #hero {
+        font-size: 3em;
         font-weight: 700;
         line-height: 1.2;
-        animation: myAnim 1.5s ease;
-    }}
+        text-shadow: 0 0.2em 2em rgba(210, 105, 30, 0.5);
+        animation: myAnim 1s ease-in;
+    }
 
-    .glass-card {{
+    @keyframes myAnim {
+        from{opacity: 0; transform: translateY(0.6rem);}
+        to{opacity: 100;}
+    }
+    
+    .glass-card {
         background: rgba(255, 255, 255, 0.0);
         backdrop-filter: blur(25px);
         -webkit-backdrop-filter: blur(18px);
         border: 1px solid rgba(255,255,255,0.15);
-        border-radius: 24px;
-        box-shadow: 0 8px 32px rgba(0,0,0,0.15);
-        text-align: center;
-        font-size: clamp(1rem, 5vw, 1.5rem);
+        border-radius: 1.2em;
+        box-shadow: 0 0.4em 1.6em rgba(0,0,0,0.15);
+        font-size: 0.8em;
         line-height: 1.2;
         position: relative;
-        display: inline-block;
         transition: .35s ease;
-        margin-top: 5rem;
-        margin-bottom: 5rem;
-    }}
 
-    .glass-card:hover {{
+        width: fit-content;
+        padding: 1em  2em;
+    }
+
+    .glass-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 20px 60px rgba(0,0,0,0.18)
-    }}
+        box-shadow: 0 20px 60px rgba(0,0,0,.18);
+    }
 
-    .menu, .menu-item {{
-        width: 10rem;
-        padding: 1rem;
-        border-radius: 24px;
-        border: 0;
-        background-color: transparent;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s ease;
-    }}
-
-    .menu:hover{{
-        box-shadow: 0 20px 60px rgba(205, 134, 63, 0.5)
-    }}
-
-    .menu-overlay {{
+    #about-me {
+        margin-bottom: 5rem;
+        margin-top: 2em;
+        /* font-size: 1em; */
+        text-align: center;
+        font-weight: 700;
+        cursor: pointer;
         position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 100;
-        pointer-events: none;
-    }}
+        top: 70dvh;
+    }
+    
+    #about-me:hover {
+        box-shadow: 0 20px 60px #cd863f79;
+    }
 
-    .menu-ring{{
-        position: relative;
-        width: 13rem;
-        height: 13rem;
-        transform: scale(0);
-        opacity: 0;
-        transition:
-            transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-            opacity 0.2s ease;
-    }}
+    @media (orientation: portrait) {
+        body {
+            margin-left: 2em;
+            font-size: 2.5dvw;
+        }
+        #about-me {
+            font-size: 1.5em;
+        }
+    }
 
-    .menu-ring.open{{
-        transform: scale(1);
-        opacity: 1;
-        pointer-events: auto;
-    }}
+    a {
+        color: white;
+        text-decoration: none;
+    }
+</style>""")
 
-
-/* Menu items arranged in a circle */
-    .menu-item {{
-    --angle: calc(var(--i) * (360deg / var(--total)) - 90deg);
-    --radius: 4rem;
-
-    background: var(--st-background-color);
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    margin: -1.6125rem;
-    transform: rotate(var(--angle)) translate(var(--radius))
-        rotate(calc(-1 * var(--angle)));
-    }}
-
-    .menu-item:hover {{
-    transform: rotate(var(--angle)) translate(var(--radius))
-        rotate(calc(-1 * var(--angle))) scale(1.15);
-    border-color: var(--st-primary-color);
-    background: var(--st-secondary-background-color);
-    }}
-
-    .menu-item.selected {{
-    border-color: var(--st-primary-color);
-    background: var(--st-secondary-background-color);
-    }}
-
-    /* Backdrop when menu is open (must be outside .menu-overlay to avoid
-    its transform creating a containing block for position: fixed) */
-    .menu-backdrop {{
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: var(--st-background-color);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    z-index: 99;
-    }}
-
-    .menu-backdrop.open {{
-    display: block;
-    opacity: 0.7;
-    }}
-
-    /* Center decoration */
-    .menu-ring::after {{
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 2rem;
-    height: 2rem;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: var(--st-secondary-background-color);
-    border: 2px dashed var(--st-border-color);
-    opacity: 0.6;
-    box-sizing: border-box;
-    }}
-
-</style>
-""")
-
-st.html(f"""
-<div style='height: 5dvh'>  </div>
-<h1 id='hero'>From CERN to AI:<br>Intelligent solutions powered by data</h1>
-""")
-
-st.html(f"""
-<div class='glass-card'>
-    <button class='menu'><span class='selector-text'>Explore</span></button>
-
-    <div class="menu-backdrop" id="backdrop"></div>
-
-    <div class="menu-overlay" id="overlay">
-        <div class="menu-ring" id="ring">
-            <!-- Items generated dynamically from data.options -->
-        </div>
-    </div>
+st.html("""
+<div>
+    <h1>Marco Bianchi</h1>
+    <p class="glass-card"><span style='color: darkgray; font-weight: bold;'>Applied Data Scientist</span><br><span style="color: aqua;">Machine Learning ⋅ Physics ⋅ AI Engineering</span></p>
 </div>
+<div class="centered_div">
+    <h1 id='hero'>From CERN to AI:<br>intelligent solutions<br>powered by data</h1>
+</div>
+<a class="glass-card" id="about-me" href="flow">Explore</a>
 """)
 
+###########################
+
+# "# Marco Bianchi"
+# st.markdown(":gray[**Applied Data Scientist**]<br>:orange[Machine Learning $\\cdot$ Physics $\\cdot$ AI Engineering]", unsafe_allow_html=True)
+
+
+# st.html(f"""
+# <style>
+#     .centered_header {{
+#         text-align: center !important;
+#         color: #7c3bed;
+#         font-size: clamp(2rem, 5vw, 4rem);
+#         animation: myAnim;
+#         animation-duration: 1s;
+#         animation-timing-function: ease-in;
+#     }}
+#     .centered_header div {{
+#         text-align: center !important;
+#     }}
+
+#     @keyframes myAnim{{
+#     from{{opacity: 0; transform: translateY(0.5rem)}}
+#     to{{opacity: 100;}}
+#     }}
+    
+#     #hero {{
+#         /*text-align: center;*/
+#         color: {theme['primaryColor']};
+#         font-size: clamp(2rem, 5vw, 3rem);
+#         font-weight: 700;
+#         line-height: 1.2;
+#         animation: myAnim 1.5s ease;
+#     }}
+
+#     .glass-card {{
+#         background: rgba(255, 255, 255, 0.0);
+#         backdrop-filter: blur(25px);
+#         -webkit-backdrop-filter: blur(18px);
+#         border: 1px solid rgba(255,255,255,0.15);
+#         border-radius: 24px;
+#         box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+#         text-align: center;
+#         font-size: clamp(1rem, 5vw, 1.5rem);
+#         line-height: 1.2;
+#         position: relative;
+#         display: inline-block;
+#         transition: .35s ease;
+#         margin-top: 5rem;
+#         margin-bottom: 5rem;
+#     }}
+
+#     .glass-card:hover {{
+#         transform: translateY(-4px);
+#         box-shadow: 0 20px 60px rgba(0,0,0,0.18)
+#     }}
+
+#     .menu, .menu-item {{
+#         width: 10rem;
+#         padding: 1rem;
+#         border-radius: 24px;
+#         border: 0;
+#         background-color: transparent;
+#         display: flex;
+#         align-items: center;
+#         justify-content: center;
+#         transition: all 0.2s ease;
+#     }}
+
+#     .menu:hover{{
+#         box-shadow: 0 20px 60px rgba(205, 134, 63, 0.5)
+#     }}
+
+#     .menu-overlay {{
+#         position: absolute;
+#         top: 50%;
+#         left: 50%;
+#         transform: translate(-50%, -50%);
+#         z-index: 100;
+#         pointer-events: none;
+#     }}
+
+#     .menu-ring{{
+#         position: relative;
+#         width: 13rem;
+#         height: 13rem;
+#         transform: scale(0);
+#         opacity: 0;
+#         transition:
+#             transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+#             opacity 0.2s ease;
+#     }}
+
+#     .menu-ring.open{{
+#         transform: scale(1);
+#         opacity: 1;
+#         pointer-events: auto;
+#     }}
+
+
+# /* Menu items arranged in a circle */
+#     .menu-item {{
+#     --angle: calc(var(--i) * (360deg / var(--total)) - 90deg);
+#     --radius: 4rem;
+
+#     background: var(--st-background-color);
+#     position: absolute;
+#     top: 50%;
+#     left: 50%;
+#     margin: -1.6125rem;
+#     transform: rotate(var(--angle)) translate(var(--radius))
+#         rotate(calc(-1 * var(--angle)));
+#     }}
+
+#     .menu-item:hover {{
+#     transform: rotate(var(--angle)) translate(var(--radius))
+#         rotate(calc(-1 * var(--angle))) scale(1.15);
+#     border-color: var(--st-primary-color);
+#     background: var(--st-secondary-background-color);
+#     }}
+
+#     .menu-item.selected {{
+#     border-color: var(--st-primary-color);
+#     background: var(--st-secondary-background-color);
+#     }}
+
+#     /* Backdrop when menu is open (must be outside .menu-overlay to avoid
+#     its transform creating a containing block for position: fixed) */
+#     .menu-backdrop {{
+#     display: none;
+#     position: fixed;
+#     inset: 0;
+#     background: var(--st-background-color);
+#     opacity: 0;
+#     transition: opacity 0.3s ease;
+#     z-index: 99;
+#     }}
+
+#     .menu-backdrop.open {{
+#     display: block;
+#     opacity: 0.7;
+#     }}
+
+#     /* Center decoration */
+#     .menu-ring::after {{
+#     content: "";
+#     position: absolute;
+#     top: 50%;
+#     left: 50%;
+#     width: 2rem;
+#     height: 2rem;
+#     transform: translate(-50%, -50%);
+#     border-radius: 50%;
+#     background: var(--st-secondary-background-color);
+#     border: 2px dashed var(--st-border-color);
+#     opacity: 0.6;
+#     box-sizing: border-box;
+#     }}
+
+# </style>
+# """)
+
+# st.html(f"""
+# <div style='height: 5dvh'>  </div>
+# <h1 id='hero'>From CERN to AI:<br>Intelligent solutions powered by data</h1>
+# """)
+
+# st.html(f"""
+# <div class='glass-card'>
+#     <button class='menu'><span class='selector-text'>Explore</span></button>
+
+#     <div class="menu-backdrop" id="backdrop"></div>
+
+#     <div class="menu-overlay" id="overlay">
+#         <div class="menu-ring" id="ring">
+#             <!-- Items generated dynamically from data.options -->
+#         </div>
+#     </div>
+# </div>
+# """)
+
+####################################
 
 # with open("static/CV.pdf", 'rb') as cv:
 #     st.download_button(

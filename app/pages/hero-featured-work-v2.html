@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco Bianchi — hero + featured work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geomini:wght@200..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d0e;
+    --bg-soft:#111415;
+    --text:#f4f6f6;
+    --text-muted:rgba(244,246,246,.64);
+    --accent:#ffd166;
+    --accent-ink:#06211f;
+    --border:rgba(246,246,244,.16);
+    --radius:1.2em;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Geomini','Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif;
+    line-height:1.5;
+  }
+  a{color:inherit;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:clamp(1.75rem,5vw,3.5rem) clamp(1.25rem,5vw,4rem) clamp(2.5rem,7vw,5rem);
+    overflow:hidden;
+    /* Same asset as head.html; adjust the relative path once this lives inside your app */
+    background-image:
+      linear-gradient(180deg, rgba(11,13,14,.15) 0%, rgba(11,13,14,.55) 62%, var(--bg) 100%),
+      url("../static/darktable_exported/mohammed-kara-tnkb5EcWN9I-unsplash.jpg");
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    background-size:cover;
+    background-position:center;
+  }
+  .flowlines{position:absolute; inset:0; width:100%; height:100%; opacity:.28; pointer-events:none;}
+  .flowlines path{fill:none; stroke:var(--accent); stroke-width:1; stroke-linecap:round; animation:drift 16s ease-in-out infinite alternate;}
+  .flowlines path:last-child{animation-duration:22s; animation-delay:-6s;}
+  @keyframes drift{ from{transform:translateX(-1.2%);} to{transform:translateX(1.2%);} }
+
+  .glass{
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.02)),
+      rgba(6,10,10,.4);
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  @media (prefers-reduced-transparency: reduce){
+    .glass{background:#0e1516; backdrop-filter:none; -webkit-backdrop-filter:none;}
+  }
+
+  .badge{
+    align-self:flex-start;
+    padding:.6em 1.1em;
+    font-size:clamp(.8rem,1.3vw,.92rem);
+    font-weight:500;
+  }
+  .badge b{font-weight:700;}
+  .badge span{color:var(--text-muted);}
+
+  .thesis{position:relative; max-width:760px; z-index:1;}
+  .headline{
+    font-weight:600;
+    font-size:clamp(2.3rem,6.4vw,4.1rem);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin:0 0 .9rem;
+    text-shadow:0 0.15em 1.1em rgba(0,0,0,.55);
+  }
+  .headline b{color:var(--accent); font-weight:700;}
+  .subhead{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-size:clamp(1rem,1.6vw,1.15rem);
+    color:var(--text-muted);
+    max-width:48ch;
+    margin:0 0 1.9rem;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    padding:.85rem 1.5rem;
+    font-weight:600;
+    font-size:.95rem;
+    color:var(--accent);
+    text-decoration:none;
+  }
+  .cta:hover, .cta:focus-visible{transform:translateY(-3px); border-color:var(--accent);}
+  .cta:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .cta span{transition:transform .2s ease;}
+  .cta:hover span{transform:translateY(2px);}
+
+  /* ---------- Featured work ---------- */
+  .featured{padding:clamp(3rem,8vw,6rem) clamp(1.25rem,5vw,4rem); background:var(--bg);}
+  .featured h2{
+    font-weight:600;
+    font-size:clamp(1.3rem,3vw,1.7rem);
+    margin:0 0 1.75rem;
+  }
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem;}
+  @media (max-width:760px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    display:block;
+    background:var(--bg-soft);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+    text-decoration:none;
+    color:inherit;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .card:hover, .card:focus-visible{transform:translateY(-4px); border-color:var(--accent);}
+  .card:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  .visual-slot{
+    aspect-ratio:16/9;
+    margin:0;
+    border-bottom:1px dashed var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1rem;
+    text-align:center;
+  }
+  .visual-slot p{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    font-size:.8rem;
+    color:var(--text-muted);
+    max-width:28ch;
+  }
+
+  .card-body{padding:1.6rem 1.75rem 1.85rem;}
+  .kicker{
+    font-family:ui-monospace,SFMono-Regular,'SF Mono',Consolas,monospace;
+    font-size:.72rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 .55rem;
+  }
+  .card h3{font-size:clamp(1.15rem,2.2vw,1.35rem); font-weight:600; margin:0 0 .55rem; line-height:1.3;}
+  .card .desc{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--text-muted);
+    font-size:.92rem;
+    line-height:1.6;
+    margin:0 0 1.2rem;
+  }
+  .stats{display:flex; gap:.55rem; flex-wrap:wrap; margin:0 0 1.4rem;}
+  .stat{
+    font-family:ui-monospace,SFMono-Regular,'SF Mono',Consolas,monospace;
+    font-size:.76rem;
+    color:var(--text);
+    background:rgb(from var(--accent) r g b / 5%);
+    border:1px solid var(--border);
+    padding:.32rem .6rem;
+    border-radius:999px;
+  }
+  .viewlink{display:inline-flex; align-items:center; gap:.4rem; font-size:.88rem; font-weight:600; color:var(--accent);}
+  .card:hover .viewlink span{transform:translateX(3px);}
+  .viewlink span{display:inline-block; transition:transform .2s ease;}
+
+  @media (prefers-reduced-motion: reduce){
+    .flowlines path{animation:none;}
+    .card, .cta, .cta span, .viewlink span{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="badge glass"><b>Marco Bianchi</b> <span>&middot; Applied data scientist</span></p>
+
+  <div class="thesis">
+    <h1 class="headline">Flow, from <b>nuclei</b> to city streets.</h1>
+    <p class="subhead">Studying how large systems move together, from particle flow at CERN to traffic flow across Turin's streets.</p>
+    <a href="#featured-work" class="cta glass">See the work <span aria-hidden="true">&darr;</span></a>
+  </div>
+</header>
+
+<main>
+  <section id="featured-work" class="featured">
+    <h2>Featured work</h2>
+    <div class="grid">
+
+      <a class="card" href="#alice">
+        <div class="visual-slot">
+          <!-- TODO: replace with a static PNG export of your v3 / v4 flow plot -->
+          <p>Project visual: swap in a static export of the v3 / v4 flow plot</p>
+        </div>
+        <div class="card-body">
+          <p class="kicker">Nuclear physics &middot; CERN</p>
+          <h3>Anisotropic flow of &sup3;He nuclei</h3>
+          <p class="desc">Untangling collective-flow signals from petabyte-scale Pb-Pb collision data to test how nuclear matter behaves under extreme density and temperature.</p>
+          <div class="stats">
+            <span class="stat">1.1 PB raw data</span>
+            <span class="stat">10&sup6; events analyzed</span>
+          </div>
+          <span class="viewlink">View project <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+
+      <a class="card" href="#traffic">
+        <div class="visual-slot">
+          <!-- TODO: replace with a screenshot of the Turin junction map -->
+          <p>Project visual: swap in a screenshot of the Turin intersection map</p>
+        </div>
+        <div class="card-body">
+          <p class="kicker">Complex systems &middot; Turin</p>
+          <h3>Agent-based traffic network</h3>
+          <p class="desc">Simulating 15k+ autonomous agents across 3,700+ signalled intersections to cut congestion, stops, and emissions city-wide.</p>
+          <div class="stats">
+            <span class="stat">+30% avg. speed</span>
+            <span class="stat">-43% stopped vehicles</span>
+          </div>
+          <span class="viewlink">View project <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
